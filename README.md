@@ -59,7 +59,6 @@ Lalu buka <http://localhost:8501>.
 
 1. Push repositori ini ke GitHub (berkas `streamlit_app.py` berada di akar repositori).
 2. Masuk ke <https://share.streamlit.io> dengan akun GitHub, lalu pilih **Create app** dan deploy dari repositori GitHub.
-   Jika repositori bersifat privat, berikan Streamlit akses ke repositori privat terlebih dahulu.
 3. Isi **Repository**, **Branch** = `main`, dan **Main file path** = `streamlit_app.py`.
 4. Pada **Advanced settings**, pilih Python 3.12. Tidak ada *secrets* yang diperlukan.
 5. Klik **Deploy**. Streamlit Cloud memasang paket dari `requirements.txt` secara otomatis.
