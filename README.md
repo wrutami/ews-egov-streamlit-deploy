@@ -6,7 +6,7 @@ Prototipe interaktif untuk riset *Release-Aware Dynamic Topic Modeling* pada ula
 e-Government Indonesia (Access by KAI, Mobile JKN, M-Paspor), periode 2023–2026.
 
 Aplikasi ini **ringan dan mandiri**: tidak memerlukan GPU, PyTorch, atau sentence-transformers. Seluruh angka
-dibaca dari tabel ringkas hasil eksperimen (Google Colab NVIDIA L4) yang disalin ke folder `data/` (total ±0,6 MB).
+dibaca dari tabel ringkas hasil eksperimen (Google Colab NVIDIA L4) yang disalin ke folder `data/` (sekitar 0,2 MB; total repositori sekitar 0,4 MB).
 Data mentah dan teks ulasan pengguna tidak disertakan (lihat *Data Availability & Ethics*).
 
 ## Isi halaman
@@ -36,6 +36,7 @@ halaman lain menampilkan satu baris keterangan.
 | `live_v3.py` | Komponen pemutaran ulang Halaman 2 yang berjalan di browser (JavaScript dan SVG, tanpa pustaka eksternal) |
 | `assets/` | Logo sidebar `logo_ews_on_dark.png` dan favicon `favicon_ews_v3.png` |
 | `data/` | Tabel angka agregat hasil eksperimen (CSV), kata kunci dan label topik (`topic_info_*.csv`, `topic_labels.json`), statistik per topik (`topic_stats.csv`), ringkasan protokol audit (`audit_o1_protocol_summary.csv`), dan rujukan (`references_apa.json`) |
+| `LICENSE` | Lisensi: MIT untuk kode sumber, CC BY 4.0 untuk tabel agregat di `data/` |
 | `.streamlit/config.toml` | Tema dan font Plus Jakarta Sans (tanpa internet jatuh ke font sans-serif sistem) |
 
 Seluruh tabel di `data/` adalah ringkasan hasil eksperimen. Data Halaman 2 (`monthly_summary.csv`,
@@ -57,7 +58,8 @@ Lalu buka <http://localhost:8501>.
 ## Deploy ke Streamlit Community Cloud
 
 1. Push repositori ini ke GitHub (berkas `streamlit_app.py` berada di akar repositori).
-2. Masuk ke <https://share.streamlit.io> dengan akun GitHub, lalu pilih **Create app → Deploy a public app from GitHub**.
+2. Masuk ke <https://share.streamlit.io> dengan akun GitHub, lalu pilih **Create app** dan deploy dari repositori GitHub.
+   Jika repositori bersifat privat, berikan Streamlit akses ke repositori privat terlebih dahulu.
 3. Isi **Repository**, **Branch** = `main`, dan **Main file path** = `streamlit_app.py`.
 4. Pada **Advanced settings**, pilih Python 3.12. Tidak ada *secrets* yang diperlukan.
 5. Klik **Deploy**. Streamlit Cloud memasang paket dari `requirements.txt` secara otomatis.
@@ -86,3 +88,10 @@ Lalu buka <http://localhost:8501>.
 - Demo triase adalah simulasi TF-IDF ringan atas kata kunci c-TF-IDF dan label topik, **bukan** inferensi ulang
   model neural embedding BERTopic.
 - Rujukan pada footer mengikuti APA 7th (`data/references_apa.json`).
+
+## Lisensi
+
+- **Kode sumber** (`streamlit_app.py`, `ui.py`, `live_v3.py`, `.streamlit/config.toml`, dan `assets/`): MIT License.
+- **Data agregat dan tabel** di folder `data/`: Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Rincian lengkap ada di berkas [`LICENSE`](LICENSE).
