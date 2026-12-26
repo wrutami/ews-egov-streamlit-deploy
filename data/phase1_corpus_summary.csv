@@ -1,0 +1,4 @@
+app_key,app_label,n_raw,dup_review_id,n_clean,retention_pct,n_clean_with_ver,unique_ver_clean,mean_score_raw,mean_score_clean,neg_pct_raw,neg_pct_clean
+access_kai,Access by KAI,61503,0,43147,70.15,34055,147,2.464,1.888,61.67,76.16
+mobile_jkn,Mobile JKN,209533,0,103885,49.58,82301,66,3.54,2.485,34.66,60.84
+m_paspor,M-Paspor,13353,0,10186,76.28,8570,35,1.666,1.435,82.55,88.43

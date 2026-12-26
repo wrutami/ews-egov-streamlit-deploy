@@ -1,0 +1,9 @@
+app_key,transition,year_month
+access_kai,5.1.4 -> 6.0.23,2023-08
+access_kai,6.9.13 -> 6.11.2,2025-03
+access_kai,6.19.6 -> 6.21.0,2026-11
+mobile_jkn,4.5.1 -> 4.6.0,2023-10
+mobile_jkn,4.9.0 -> 4.11.2,2024-12
+mobile_jkn,4.18.0 -> 5.1.0,2026-12
+m_paspor,5.4.7 -> 6.1.0,2023-10
+m_paspor,6.1.0 -> 6.7.0,2024-12

@@ -1,0 +1,4 @@
+app_key,seed,status,n_docs,min_cluster_size,n_clusters,n_topics,c_v,c_npmi,topic_diversity,outlier_pct,ari_vs_final_model,wall_time_sec,peak_ram_mb,error
+mobile_jkn,42,ok,103885,350,33,33,0.5642,0.0739,0.5364,26.14,1.0,264.6,4243.0,
+mobile_jkn,123,ok,103885,350,36,36,0.5675,0.0743,0.5,28.79,0.9427,146.2,4271.0,
+mobile_jkn,2026,ok,103885,350,33,33,0.558,0.0708,0.5394,25.8,0.9899,152.3,4271.0,

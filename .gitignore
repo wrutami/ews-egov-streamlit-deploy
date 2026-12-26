@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Lingkungan virtual
+.venv/
+.venv_app/
+venv/
+env/
+
+# Streamlit: rahasia lokal tidak boleh di-commit
+.streamlit/secrets.toml
+
+# Rahasia & credential
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+service_account*.json
+token*.json
+
+# Sistem/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.zip

@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#1b64be"
+backgroundColor = "#f3f6fb"
+secondaryBackgroundColor = "#f6f7f9"
+textColor = "#191919"
+# Plus Jakarta Sans dimuat dari Google Fonts; tanpa internet jatuh ke sans-serif sistem.
+font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

@@ -1,0 +1,2 @@
+app_key,n_docs,n_seeds,n_valid_seeds,valid_seeds,degenerate_seeds,n_valid_pairs,mean_ari,mean_nmi,min_ari,max_ari,pairwise_ari
+mobile_jkn,103885,3,3,42;123;2026,,3,0.9592629207744529,0.9774836273973779,0.942694947940486,0.9899339666208182,42-123:0.9427;42-2026:0.9899;123-2026:0.9452

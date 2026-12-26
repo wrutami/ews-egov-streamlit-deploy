@@ -1,0 +1,4 @@
+app_key,n_clean,n_with_ver,n_null_ver,pct_null_ver,mean_score_with_ver,mean_score_null_ver,mw_p_score,cliffs_delta_score,med_wc_with_ver,med_wc_null_ver,cliffs_delta_wc,neg_pct_with_ver,neg_pct_null_ver,chi2_p_neg,cramers_v_neg
+access_kai,43147,34055,9092,21.07,1.946,1.668,3.904e-55,0.09,15.0,15.0,-0.0212,74.66,81.78,2.5346e-45,0.068
+mobile_jkn,103885,82301,21584,20.78,2.55,2.238,7.1582e-114,0.0907,12.0,13.0,-0.0296,59.19,67.14,1.4863e-100,0.066
+m_paspor,10186,8570,1616,15.86,1.44,1.41,0.14058,0.0155,15.0,14.0,0.0467,88.26,89.29,0.2508,0.0114

@@ -1,0 +1,430 @@
+{
+  "_meta": {
+    "metode": "Label disusun peneliti dari kata kunci c-TF-IDF dan ulasan representatif saat analisis; teks ulasan tidak didistribusikan ulang pada repositori ini. Masih perlu validasi pakar domain.",
+    "kategori": {
+      "A": "Akun, Login & Verifikasi",
+      "P": "Pembayaran & Transaksi",
+      "T": "Kinerja Teknis & Stabilitas",
+      "R": "Pembaruan Versi (Rilis)",
+      "L": "Fitur & Alur Layanan",
+      "S": "Apresiasi & Kepuasan",
+      "G": "Kepercayaan Publik & Kebijakan",
+      "O": "Lainnya / Meta-ulasan"
+    },
+    "outlier": "Outlier HDBSCAN (-1): belum terklasifikasi"
+  },
+  "access_kai": {
+    "0": {
+      "label": "Kegagalan pemesanan & pembelian tiket",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "1": {
+      "label": "Login akun, email & kode OTP",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "2": {
+      "label": "Saldo & top-up KAI Pay",
+      "kategori": "Pembayaran & Transaksi"
+    },
+    "3": {
+      "label": "Aplikasi lambat, rumit & sering error",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "4": {
+      "label": "Jadwal, waktu tunggu & timeout antrean",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "5": {
+      "label": "Aplikasi lambat & tampilan tidak jelas",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "6": {
+      "label": "Keluhan setelah update/upgrade versi",
+      "kategori": "Pembaruan Versi (Rilis)"
+    },
+    "7": {
+      "label": "Error & lambat saat transaksi tiket",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "8": {
+      "label": "Jadwal kereta & stasiun (KA lokal)",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "9": {
+      "label": "Upgrade versi baru makin lambat",
+      "kategori": "Pembaruan Versi (Rilis)"
+    },
+    "10": {
+      "label": "Inkompatibilitas perangkat/OS Android",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "11": {
+      "label": "Pemesanan tiket mudah & membantu",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "12": {
+      "label": "Pembayaran/top-up tidak masuk ke saldo",
+      "kategori": "Pembayaran & Transaksi"
+    },
+    "13": {
+      "label": "Aplikasi mudah, cepat & praktis",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "14": {
+      "label": "Koneksi internet / WiFi bermasalah",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "15": {
+      "label": "Pencarian stasiun & kota tidak muncul",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "16": {
+      "label": "Tiket kereta api lokal",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "17": {
+      "label": "Perjalanan kereta terbantu",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "18": {
+      "label": "Aplikasi bagus & membantu",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "19": {
+      "label": "Transisi & keluhan KAI Access ke Access by KAI",
+      "kategori": "Pembaruan Versi (Rilis)"
+    },
+    "20": {
+      "label": "KAI Access memudahkan beli tiket",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "21": {
+      "label": "Server down / server error",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "22": {
+      "label": "Tiket & saldo tetap bermasalah",
+      "kategori": "Pembayaran & Transaksi"
+    },
+    "23": {
+      "label": "Perjalanan nyaman & aman",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "24": {
+      "label": "Metode pembayaran QRIS",
+      "kategori": "Pembayaran & Transaksi"
+    },
+    "25": {
+      "label": "Kualitas pelayanan KAI",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "26": {
+      "label": "Apresiasi umum KAI Access",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "27": {
+      "label": "Bug & error berulang minta diperbaiki",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "28": {
+      "label": "Dukungan & harapan untuk PT KAI",
+      "kategori": "Apresiasi & Kepuasan"
+    }
+  },
+  "mobile_jkn": {
+    "0": {
+      "label": "Kode verifikasi/OTP tidak diterima",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "1": {
+      "label": "Pendaftaran & antrean susah/error",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "2": {
+      "label": "Membantu akses fasilitas kesehatan",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "3": {
+      "label": "Verifikasi SMS & OTP nomor",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "4": {
+      "label": "Verifikasi nomor ponsel gagal",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "5": {
+      "label": "Aplikasi error & susah dibuka",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "6": {
+      "label": "Aplikasi mudah & bermanfaat",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "7": {
+      "label": "Verifikasi wajah gagal",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "8": {
+      "label": "Apresiasi efisiensi tanpa ke kantor BPJS",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "9": {
+      "label": "Login, password & NIK salah",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "10": {
+      "label": "Pelayanan kesehatan terbantu",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "11": {
+      "label": "Antrean rumah sakit & dokter",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "12": {
+      "label": "Aplikasi tidak bisa dibuka setelah update",
+      "kategori": "Pembaruan Versi (Rilis)"
+    },
+    "13": {
+      "label": "Aplikasi tidak bisa dibuka",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "14": {
+      "label": "Mobile JKN membantu",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "15": {
+      "label": "Jaringan, server & mode offline",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "16": {
+      "label": "Pelayanan cepat & ramah",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "17": {
+      "label": "Akun ter-logout / keluar sendiri",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "18": {
+      "label": "Deteksi root/emulator memblokir aplikasi",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "19": {
+      "label": "Kritik pemerintah & anggaran",
+      "kategori": "Kepercayaan Publik & Kebijakan"
+    },
+    "20": {
+      "label": "Manfaat JKN bagi kesehatan",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "21": {
+      "label": "Daftar & OTP gagal masuk",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "22": {
+      "label": "Perubahan data peserta mudah",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "23": {
+      "label": "Data anggota keluarga peserta",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "24": {
+      "label": "Tagihan iuran & autodebet",
+      "kategori": "Pembayaran & Transaksi"
+    },
+    "25": {
+      "label": "Harapan layanan kesehatan masyarakat",
+      "kategori": "Kepercayaan Publik & Kebijakan"
+    },
+    "26": {
+      "label": "Meta-ulasan rating bintang",
+      "kategori": "Lainnya / Meta-ulasan"
+    },
+    "27": {
+      "label": "Keluhan daftar/login saat sakit",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "28": {
+      "label": "Gagal unduh/instal aplikasi",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "29": {
+      "label": "Pendaftaran antrean online",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "30": {
+      "label": "Nomor antrean & rujukan",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "31": {
+      "label": "Pendaftaran online membantu",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "32": {
+      "label": "Perubahan data peserta gagal",
+      "kategori": "Fitur & Alur Layanan"
+    }
+  },
+  "m_paspor": {
+    "0": {
+      "label": "Kode billing & status menunggu pembayaran",
+      "kategori": "Pembayaran & Transaksi"
+    },
+    "1": {
+      "label": "Login & pendaftaran akun",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "2": {
+      "label": "Pembuatan paspor online error",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "3": {
+      "label": "Request timeout",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "4": {
+      "label": "Error yang minta segera diperbaiki",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "5": {
+      "label": "Lambat & kuota penuh",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "6": {
+      "label": "Kritik layanan pemerintah",
+      "kategori": "Kepercayaan Publik & Kebijakan"
+    },
+    "7": {
+      "label": "Pilih tanggal kedatangan gagal",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "8": {
+      "label": "Kantor imigrasi & jadwal datang",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "9": {
+      "label": "Maintenance berkepanjangan",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "10": {
+      "label": "Aplikasi tidak bisa dibuka",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "11": {
+      "label": "Pembayaran & login lambat",
+      "kategori": "Pembayaran & Transaksi"
+    },
+    "12": {
+      "label": "Calo & kritik pelayanan publik",
+      "kategori": "Kepercayaan Publik & Kebijakan"
+    },
+    "13": {
+      "label": "Pengurusan paspor mudah",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "14": {
+      "label": "Email/nomor ponsel tidak valid",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "15": {
+      "label": "Pelayanan cepat & ramah",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "16": {
+      "label": "Kode OTP tidak valid",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "17": {
+      "label": "Unduh surat pengantar (PDF) gagal",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "18": {
+      "label": "Server error / RTO",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "19": {
+      "label": "Mempersulit vs mempermudah",
+      "kategori": "Lainnya / Meta-ulasan"
+    },
+    "20": {
+      "label": "Aplikasi buruk & penuh bug",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "21": {
+      "label": "Validasi email saat daftar",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "22": {
+      "label": "Sistem online vs offline",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "23": {
+      "label": "Kritik anggaran & biaya",
+      "kategori": "Kepercayaan Publik & Kebijakan"
+    },
+    "24": {
+      "label": "Alur daftar tidak jelas",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "25": {
+      "label": "Proses rumit/mempersulit",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "26": {
+      "label": "Klik tanggal kedatangan tidak berfungsi",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "27": {
+      "label": "Isi & unggah data gagal",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "28": {
+      "label": "Lokasi & pegawai kantor imigrasi",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "29": {
+      "label": "Pembayaran & antrean online susah",
+      "kategori": "Pembayaran & Transaksi"
+    },
+    "30": {
+      "label": "Kode OTP email tidak terkirim",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "31": {
+      "label": "Lambat & tidak jelas",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "32": {
+      "label": "Perpanjangan paspor",
+      "kategori": "Fitur & Alur Layanan"
+    },
+    "33": {
+      "label": "Frustrasi nomor ponsel",
+      "kategori": "Akun, Login & Verifikasi"
+    },
+    "34": {
+      "label": "Layar putih/hitam saat login",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "35": {
+      "label": "Paspor online memudahkan",
+      "kategori": "Apresiasi & Kepuasan"
+    },
+    "36": {
+      "label": "Force close saat login",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "37": {
+      "label": "Keluhan emosional aplikasi parah",
+      "kategori": "Kinerja Teknis & Stabilitas"
+    },
+    "38": {
+      "label": "Meta-ulasan rating minus",
+      "kategori": "Lainnya / Meta-ulasan"
+    },
+    "39": {
+      "label": "Uang pembayaran hangus",
+      "kategori": "Pembayaran & Transaksi"
+    }
+  }
+}
