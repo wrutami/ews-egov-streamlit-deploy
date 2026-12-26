@@ -123,6 +123,18 @@ section[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div > div:
   animation:fadeUp .45s ease both}
 [data-testid="stMetric"]{background:#fff;border-radius:16px !important;box-shadow:0 2px 10px rgba(20,33,61,.05);}
 [data-testid="stMetricValue"]{font-weight:800;color:var(--ink);}
+/* label dan nilai kartu metrik membungkus ke baris baru, tidak dipotong "…" */
+[data-testid="stMetricLabel"] div,[data-testid="stMetricLabel"] p,[data-testid="stMetricValue"] div,[data-testid="stMetricValue"] p{
+  white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+/* baris kartu dengan nilai majemuk/kolom sempit: huruf nilai sedikit lebih kecil agar muat satu baris */
+.st-key-kpi_rilis [data-testid="stMetricValue"]{font-size:1.45rem;line-height:1.3}
+.st-key-kpi_topik [data-testid="stMetricValue"]{font-size:1.6rem;line-height:1.3}
+.st-key-kpi_topik [data-testid="stMetric"],.st-key-kpi_topik .kpi-text{min-height:112px}
+/* kartu teks bergaya st.metric (kpi_text), mis. Kategori pada detail topik */
+.kpi-text{background:#fff;border:1px solid rgba(25,25,25,.2);border-radius:16px;box-shadow:0 2px 10px rgba(20,33,61,.05);
+  padding:16px;box-sizing:border-box;min-height:104px}
+.kpi-text .kl{font-size:14px;color:#191919;margin-bottom:6px}
+.kpi-text .kv{font-size:1.2rem;font-weight:800;color:var(--ink);line-height:1.3;white-space:normal;word-break:break-word}
 [data-testid="stDataFrame"]{border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(20,33,61,.04);}
 [data-testid="stMain"] [role="radiogroup"][aria-orientation="horizontal"], [data-testid="stMain"] div[role="radiogroup"]{gap:6px;flex-wrap:wrap}
 [data-testid="stMain"] [role="radiogroup"] label{background:#fff;border:1px solid var(--line);border-radius:999px;

@@ -80,6 +80,12 @@ def kpi(col, label: str, value: str, note: str | None = None, help: str | None =
     col.metric(label, value, note, delta_color="off", delta_arrow="off", border=True, help=help)
 
 
+def kpi_text(col, label: str, value: str) -> None:
+    """Kartu bergaya st.metric untuk nilai teks: teks panjang membungkus, tidak dipotong."""
+    col.markdown(f'<div class="kpi-text"><div class="kl">{escape(label)}</div>'
+                 f'<div class="kv">{escape(value)}</div></div>', unsafe_allow_html=True)
+
+
 def fmt_cell(col: str, v):
     if isinstance(v, (bool, np.bool_)) or v is None or (isinstance(v, float) and math.isnan(v)):
         return "" if v is None or (isinstance(v, float) and math.isnan(v)) else ("Ya" if v else "Tidak")
@@ -387,7 +393,7 @@ def page_release() -> None:
     tr = c2.selectbox("Transisi versi kritis", sub.transition.tolist(),
                       format_func=lambda t: f"{t} — {sub.set_index('transition').loc[t, 'label']}", key=f"tr_{app}")
     r = sub.set_index("transition").loc[tr]
-    k = st.columns(4)
+    k = st.container(key="kpi_rilis").columns(4)
     kpi(k[0], "Rating sebelum → sesudah", f"{id_num(r.mean_prev, 2)} → {id_num(r.mean_curr, 2)}",
         f"Δ {r.delta_mean:+.3f}".replace(".", ","))
     kpi(k[1], "Cliff's δ", id_num(r.cliffs_delta, 3),
@@ -728,24 +734,31 @@ def page_taxonomy() -> None:
         ti["Label"] = ti.Topic.map(lambda t: topic_label(app, t))
         ti["Kategori"] = ti.Topic.map(lambda t: topic_cat(app, t))
         ti["Rating rata-rata"] = ti.Topic.map(stats.mean_score)
-        ti["Score ≤ 2 (%)"] = ti.Topic.map(stats.neg_pct)
+        ti["Skor ≤ 2 (%)"] = ti.Topic.map(stats.neg_pct)
         ti["Kata kunci"] = ti.Representation.map(lambda s: ", ".join(ast.literal_eval(s)[:8]))
         if q:
             m = ti.Label.str.contains(q, case=False) | ti["Kata kunci"].str.contains(q, case=False)
             ti = ti[m]
         st.caption(f"{len(ti)} topik ditampilkan · total 102 topik (KAI 29, JKN 33, M-Paspor 40). "
                    "Label disusun peneliti dari kata kunci c-TF-IDF dan ulasan representatif.")
-        show(ti[["Topic", "Label", "Kategori", "Count", "Rating rata-rata", "Score ≤ 2 (%)", "Kata kunci"]].rename(
-            columns={"Topic": "Topik", "Count": "Jumlah ulasan"}), height=320)
+        tab = ti[["Topic", "Label", "Kategori", "Count", "Rating rata-rata", "Skor ≤ 2 (%)", "Kata kunci"]].rename(
+            columns={"Topic": "Topik", "Count": "Jumlah ulasan"})
+        for c in ("Rating rata-rata", "Skor ≤ 2 (%)"):  # 2 desimal, sama dengan kartu detail di bawah
+            tab[c] = tab[c].map(lambda v: id_num(v, 2)).astype(object)
+        show(tab, height=320, column_config={
+            "Topik": st.column_config.TextColumn(width=60),
+            "Label": st.column_config.TextColumn(width=290),
+            "Kategori": st.column_config.TextColumn(width=210),
+            "Kata kunci": st.column_config.TextColumn(width="large")})
         if len(ti):
             t = st.selectbox("Detail topik", ti.Topic.tolist(),
                              format_func=lambda t: f"T{t} · {topic_label(app, t)}", key=f"tp_{app}")
             r = ti.set_index("Topic").loc[t]
-            k = st.columns(4)
-            kpi(k[0], "Kategori", r.Kategori)
+            k = st.container(key="kpi_topik").columns([1.8, 1, 1, 1])
+            kpi_text(k[0], "Kategori", r.Kategori)
             kpi(k[1], "Jumlah ulasan", id_num(int(r.Count)))
             kpi(k[2], "Rating rata-rata", id_num(r["Rating rata-rata"], 2))
-            kpi(k[3], "Score ≤ 2", f"{id_num(r['Score ≤ 2 (%)'], 1)}%")
+            kpi(k[3], "Skor ≤ 2", f"{id_num(r['Skor ≤ 2 (%)'], 2)}%")
             st.markdown("**Kata kunci c-TF-IDF (10 teratas):** " + ", ".join(ast.literal_eval(r.Representation)))
         st.caption("Teks ulasan pengguna tidak didistribusikan ulang pada repositori ini; yang ditampilkan hanya "
                    "statistik teragregasi dan kata kunci topik.")
