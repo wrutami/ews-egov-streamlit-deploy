@@ -715,6 +715,28 @@ def ews_alerts(z_thr: float, h_thr: float, cos_thr: float) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def audit_2rater_table() -> None:
+    """Hasil audit dua penilai atas penugasan ulang O1; hanya angka agregat, tanpa teks maupun ID ulasan."""
+    a = csv("audit_o1_2rater_summary")
+    t = a.set_index("app_key").loc["total"]
+    st.markdown("**Hasil audit dua penilai atas penugasan ulang O1**")
+    show(pd.DataFrame({
+        "Aplikasi": a.app_name,
+        "Penilai 1": [f"{y} ({id_num(p, 0)}%)" for y, p in zip(a.p1_ya, a.p1_pct)],
+        "Penilai 2": [f"{y} ({id_num(p, 0)}%)" for y, p in zip(a.p2_ya, a.p2_pct)],
+        "Kesepakatan": [f"{id_num(v, 2)}%" for v in a.raw_agreement_pct],
+        "Kappa": [id_num(v, 4) for v in a.cohens_kappa],
+        "Konsensus tepat": [f"{y}/{n} ({id_num(p, 2)}%)"
+                            for y, n, p in zip(a.consensus_ya, a.n_sample, a.consensus_pct)],
+        "Selang Wilson 95%": [f"{id_num(lo, 2)}%-{id_num(hi, 2)}%"
+                              for lo, hi in zip(a.wilson_ci_low, a.wilson_ci_high)]}))
+    st.caption("Kolom penilai memuat jumlah penugasan yang dinilai tepat. Kesepakatan dan Cohen's kappa dihitung "
+               f"sebelum adjudikasi. Dari {int(t.consensus_ya)} penugasan yang tepat, "
+               f"{id_num(t.multi_issue_in_ya_pct, 1)}% ulasannya memuat lebih dari satu keluhan, sehingga satu topik "
+               "sering hanya mewakili salah satu keluhan. Pada tingkat 8 kategori, kesesuaiannya "
+               f"{id_num(t.category_match_min_pct, 2)}%-{id_num(t.category_match_max_pct, 2)}%.")
+
+
 def page_taxonomy() -> None:
     ui.hero("Taksonomi Topik, Audit Outlier & Demo Interaktif", "Jelajahi 102 topik berlabel, ringkasan audit keluhan kritis, simulasi peringatan, dan coba triase ulasan baru.", "Eksplorasi", ("102 topik", "8 kategori", "demo triase"))
     sections = {"taxonomy": "Penjelajah 102 topik", "audit": "Audit keluhan kritis outlier",
@@ -789,14 +811,15 @@ def page_taxonomy() -> None:
             show(tab.rename(columns={"aplikasi": "Aplikasi"}))
         ap = with_app_label(csv("audit_o1_protocol_summary"))
         n_cand = int(ap.n_candidates_critical.sum())
+        audit_2rater_table()
         st.info(f"**Protokol audit manual O1.** {int(ap.n_sample.sum())} sampel terstratifikasi "
                 f"({int(ap.n_sample.iloc[0])} per aplikasi) diambil dengan seed tetap dari {id_num(n_cand)} kandidat "
                 "keluhan kritis yang semula outlier lalu ditugaskan ulang oleh O1 ("
                 + ", ".join(f"{r.aplikasi} {id_num(int(r.n_candidates_critical))}" for r in ap.itertuples())
-                + "). Sampel beserta teks ulasannya disimpan secara internal untuk pemeriksaan manual peneliti dan "
-                "tidak ditampilkan di sini.")
+                + "). Dua penilai menilai setiap sampel secara independen, lalu perbedaannya diselesaikan melalui "
+                "konsensus. Sampel beserta teks ulasannya disimpan secara internal dan tidak ditampilkan di sini.")
         st.caption("Retensi tinggi menunjukkan keluhan tidak hilang dari analisis; ketepatan topik hasil penugasan "
-                   "ulang dinilai terpisah melalui audit manual tersebut.")
+                   "ulang diukur terpisah melalui audit dua penilai tersebut.")
 
     elif sec == "ews":
         c1, c2, c3 = st.columns(3)

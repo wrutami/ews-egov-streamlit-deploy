@@ -21,7 +21,7 @@ Urutan menu dan kunci URL (`?page=`) berbeda karena kunci 1–6 dipertahankan se
 | 4 | `?page=3` | Release-Impact Explorer | Ringkasan uji objektif seluruh pasangan versi berurutan, lalu 8 transisi studi kasus: rating, Cliff's δ, p-adj (FDR), pergeseran proporsi topik dengan CI 95% Wilson dan Cohen's h |
 | 5 | `?page=4` | Evolusi Topik & Anomali | Deret waktu bulanan 2023–2026, bulan anomali skor z retrospektif 48 bulan, animasi komposisi topik |
 | 6 | `?page=5` | Isu Sistemik Lintas Sektor | Pasangan topik lintas aplikasi (kemiripan kosinus), filter pasangan/tahun/ambang, catatan kalibrasi ambang terhadap taksonomi |
-| 7 | `?page=6` | Taksonomi, Audit & Demo | Penjelajah 102 topik (label, kategori, jumlah ulasan, rating rata-rata, % score ≤ 2, kata kunci c-TF-IDF), ringkasan kuantitatif audit keluhan kritis outlier (O0/O1/O2) dan protokol 60 sampel audit, simulasi peringatan dini (ambang kosinus bawaan 0,90), demo triase ulasan berbasis TF-IDF kata kunci dan label topik |
+| 7 | `?page=6` | Taksonomi, Audit & Demo | Penjelajah 102 topik (label, kategori, jumlah ulasan, rating rata-rata, % score ≤ 2, kata kunci c-TF-IDF), ringkasan kuantitatif audit keluhan kritis outlier (O0/O1/O2) serta hasil agregat audit dua penilai atas 60 sampel, simulasi peringatan dini (ambang kosinus bawaan 0,90), demo triase ulasan berbasis TF-IDF kata kunci dan label topik |
 
 Contoh tautan langsung: `?page=7&month=2024-12&autoplay=0` (Monitor pada Desember 2024, dijeda) atau
 `?page=6&section=triage&example=jkn`. Catatan metodologi dan rujukan APA 7th lengkap tampil di Halaman 1 dan 3;
@@ -35,7 +35,7 @@ halaman lain menampilkan satu baris keterangan.
 | `ui.py` | Tema CSS, header halaman, kartu KPI, judul seksi, ikon garis SVG (gaya Lucide, ISC) |
 | `live_v3.py` | Komponen pemutaran ulang Halaman 2 yang berjalan di browser (JavaScript dan SVG, tanpa pustaka eksternal) |
 | `assets/` | Logo sidebar `logo_ews_on_dark.png` dan favicon `favicon_ews_v3.png` |
-| `data/` | Tabel angka agregat hasil eksperimen (CSV), kata kunci dan label topik (`topic_info_*.csv`, `topic_labels.json`), statistik per topik (`topic_stats.csv`), ringkasan protokol audit (`audit_o1_protocol_summary.csv`), dan rujukan (`references_apa.json`) |
+| `data/` | Tabel angka agregat hasil eksperimen (CSV), kata kunci dan label topik (`topic_info_*.csv`, `topic_labels.json`), statistik per topik (`topic_stats.csv`), ringkasan protokol audit (`audit_o1_protocol_summary.csv`), hasil agregat audit dua penilai (`audit_o1_2rater_summary.csv`), dan rujukan (`references_apa.json`) |
 | `LICENSE` | Lisensi: MIT untuk kode sumber, CC BY 4.0 untuk tabel agregat di `data/` |
 | `.streamlit/config.toml` | Tema dan font Plus Jakarta Sans (tanpa internet jatuh ke font sans-serif sistem) |
 
@@ -72,7 +72,8 @@ Lalu buka <http://localhost:8501>.
 - Statistik per topik dan per bulan (jumlah ulasan, rating rata-rata, % score ≤ 2, skor z, uji statistik) dihitung dari
   korpus bersih dan hanya disajikan dalam bentuk agregat.
 - Sampel audit manual (60 ulasan) beserta teksnya disimpan secara internal oleh peneliti untuk pemeriksaan kualitas
-  dan tidak dipublikasikan; dasbor hanya menampilkan ukuran sampel dan jumlah kandidat.
+  dan tidak dipublikasikan; dasbor hanya menampilkan ukuran sampel, jumlah kandidat, dan hasil
+  agregat audit dua penilai.
 - Kalimat pada tombol contoh demo triase adalah ilustrasi sintetis, bukan ulasan pengguna.
 
 ## Catatan metodologi & kejujuran klaim

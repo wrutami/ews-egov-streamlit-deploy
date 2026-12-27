@@ -1,0 +1,5 @@
+app_key,app_name,n_candidates,n_sample,p1_ya,p1_pct,p2_ya,p2_pct,raw_agreement_pct,cohens_kappa,kappa_ci_low,kappa_ci_high,gwet_ac1,mcnemar_p,consensus_ya,consensus_tidak,consensus_pct,wilson_ci_low,wilson_ci_high,stratified_weighted_pct,stratified_ci_low,stratified_ci_high,category_match_min_pct,category_match_max_pct,multi_issue_in_ya_pct
+access_kai,Access by KAI,357,20,11,55.00,7,35.00,80.00,0.6117,,,,,9,11,45.00,25.82,65.79,,,,,,
+mobile_jkn,Mobile JKN,548,20,11,55.00,10,50.00,95.00,0.9000,,,,,11,9,55.00,34.21,74.18,,,,,,
+m_paspor,M-Paspor,350,20,14,70.00,10,50.00,80.00,0.6000,,,,,11,9,55.00,34.21,74.18,,,,,,
+total,Total,1255,60,36,60.00,27,45.00,85.00,0.7059,0.5366,0.8752,0.7007,0.0039,31,29,51.67,39.31,63.82,52.16,39.24,65.07,61.67,63.33,83.9
